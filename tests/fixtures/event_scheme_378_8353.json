@@ -1,0 +1,85 @@
+{
+ "response": {
+  "schedule_item_data": {
+   "has_available_places": true,
+   "sale_stopped": false
+  },
+  "items": [
+   {
+    "id": "place_197_-_14",
+    "event_id": "8353",
+    "set_id": null,
+    "object_type": "Place",
+    "cod_sec": "197",
+    "row": "-",
+    "seat": "14",
+    "price": 2500,
+    "price_sell": 2500,
+    "name_sec": "Ложа бенуар правая",
+    "avail": true,
+    "cx": 371.2,
+    "cy": 1968
+   },
+   {
+    "id": "place_197_-_10",
+    "event_id": "8353",
+    "set_id": null,
+    "object_type": "Place",
+    "cod_sec": "197",
+    "row": "-",
+    "seat": "10",
+    "price": 3500,
+    "price_sell": 3500,
+    "name_sec": "Ложа бенуар правая",
+    "avail": true,
+    "cx": 371.2,
+    "cy": 2128
+   },
+   {
+    "id": "place_197_-_6",
+    "event_id": "8353",
+    "set_id": null,
+    "object_type": "Place",
+    "cod_sec": "197",
+    "row": "-",
+    "seat": "6",
+    "price": 4500,
+    "price_sell": 4500,
+    "name_sec": "Ложа бенуар правая",
+    "avail": true,
+    "cx": 371.2,
+    "cy": 2288
+   },
+   {
+    "id": "place_324_3_12",
+    "event_id": "8353",
+    "set_id": null,
+    "object_type": "Place",
+    "cod_sec": "324",
+    "row": "3",
+    "seat": "12",
+    "price": null,
+    "price_sell": null,
+    "name_sec": "Балкон правая ограниченный обзор",
+    "avail": false,
+    "cx": 82,
+    "cy": 304
+   },
+   {
+    "id": "place_247_1_12",
+    "event_id": "8353",
+    "set_id": null,
+    "object_type": "Place",
+    "cod_sec": "247",
+    "row": "1",
+    "seat": "12",
+    "price": null,
+    "price_sell": null,
+    "name_sec": "Бельэтаж ложа правая",
+    "avail": false,
+    "cx": 82,
+    "cy": 1044
+   }
+  ]
+ }
+}

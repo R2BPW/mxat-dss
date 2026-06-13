@@ -1,0 +1,14 @@
+# OnFailure-юнит (ТЗ §8, §9): шлёт алерт ПРЯМЫМ запросом к Telegram Bot API, независимо от
+# кода монитора — срабатывает даже когда сам монитор не стартует (битый конфиг, отозванный токен).
+# Секреты — в /opt/mxat_monitor/alert.env (chmod 600): BOT_TOKEN=..., CHAT_ID=...
+
+[Unit]
+Description=Alert that %i failed (direct Telegram Bot API)
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/mxat_monitor/alert.env
+ExecStart=/usr/bin/curl -sS -m 15 -X POST \
+  https://api.telegram.org/bot${BOT_TOKEN}/sendMessage \
+  --data-urlencode chat_id=${CHAT_ID} \
+  --data-urlencode "text=⛔️ mxat-monitor (%i) упал/не стартует. Логи: journalctl -u mxat-monitor -n 50"

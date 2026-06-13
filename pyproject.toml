@@ -1,0 +1,42 @@
+[project]
+name = "mxat-monitor"
+version = "0.1.0"
+description = "Монитор-уведомитель билетов МХТ им. Чехова (ProfTicket → Telegram)"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "aiogram>=3.7",
+    "aiosqlite>=0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+]
+# Ассистент покупки (RU-узел). Открывает залогиненный браузер на странице показа.
+# Ставится только там, где запускают ассистента: pip install -e '.[assist]'
+# затем: playwright install chromium
+assist = [
+    "playwright>=1.40",
+]
+
+[project.scripts]
+mxat-monitor = "mxat_monitor.__main__:run"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]

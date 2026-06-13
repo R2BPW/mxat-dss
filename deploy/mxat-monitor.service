@@ -1,0 +1,33 @@
+# systemd-юнит монитора (ТЗ §8). Установка: см. README → «Деплой европейского узла».
+# cp deploy/mxat-monitor.service /etc/systemd/system/ && systemctl daemon-reload
+
+[Unit]
+Description=MXAT ticket monitor (ProfTicket -> Telegram)
+After=network-online.target
+Wants=network-online.target
+# Защита от шторма перезапусков: при битом конфиге/токене юнит уходит в failed,
+# а не перезапускается бесконечно.
+StartLimitIntervalSec=300
+StartLimitBurst=10
+# Если процесс не поднимается вовсе — алерт прямым запросом к Telegram, минуя код монитора.
+OnFailure=mxat-monitor-alert@%n.service
+
+[Service]
+Type=notify
+WorkingDirectory=/opt/mxat_monitor
+ExecStart=/opt/mxat_monitor/.venv/bin/python -m mxat_monitor --config /opt/mxat_monitor/config.toml
+# fail-fast внутри процесса; восстановление — перезапуском начисто.
+Restart=always
+RestartSec=5
+# Сторож: процесс шлёт sd_notify(WATCHDOG=1) на каждом тике цикла опроса.
+WatchdogSec=120
+TimeoutStopSec=20
+# Минимальная изоляция.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/mxat_monitor
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
